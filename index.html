@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- PULSE source project: styles in css/styles.css, application logic in js/app.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><div class="brand"><div class="brandmark"><span></span><span></span><span></span><span></span></div><div>PULSE</div></div><div class="header-right"><button class="dj-toggle" id="djToggle" type="button" aria-pressed="false">◉ <span>DJ MODE</span></button><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">☾ <span>Dark mode</span></button></div></header>
+<nav class="studio-nav" aria-label="Studio sections">
+ <button class="studio-tab active" type="button" data-view="visualiser" aria-current="page">Visualiser</button>
+ <button class="studio-tab" type="button" data-view="soundlab">Sound Lab</button>
+ <button class="studio-tab" type="button" data-view="appearance">Appearance Settings</button>
+</nav>
+<main>
+<section class="app-view active" id="view-visualiser">
+ <div class="intro"><div><h1>Turn it up.</h1><p>Play a song and watch it move, or make your own beat.</p></div><button class="primary intro-load" id="openUpload"><span>＋</span> Load a track</button></div>
+ <div class="workspace">
+  <section class="stage">
+   <div class="stage-top"><div class="track-info"><span class="micro-label">Now playing</span><strong id="trackName">Nothing playing yet</strong><span id="trackMeta">Pick a file, or make a loop in Sound Lab</span></div><div class="stage-actions"><button id="snapshot">◎ Capture</button></div></div>
+   <div class="visual-wrap" id="visualWrap"><canvas id="visual"></canvas><div class="visual-overlay"></div><div class="center-label" id="visualCaption">PULSE&nbsp; / &nbsp;LIVE SIGNAL</div></div>
+   <div class="player"><div class="seekrow"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div><div class="controls"><div class="transport"><button id="back" title="Back 10 seconds">↶ 10</button><button class="primary play" id="play">▶</button><button id="forward" title="Forward 10 seconds">10 ↷</button><button id="stop">■</button></div><div class="volume"><span class="mini">VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div><span class="mini" id="engineStatus">Ready</span></div></div>
+  </section>
+  <aside class="sidebar source-sidebar">
+   <section class="panel"><div class="panel-head"><h2>Your music</h2></div><label class="upload" for="file"><strong>Drop a track here <i>↗</i></strong><span>or browse your files · MP3, WAV, M4A, OGG</span><input id="file" type="file" accept="audio/*"></label><div class="hint">Your files stay on your computer. Space plays and pauses.</div><div class="source-shortcut"><span>No songs handy?</span><button type="button" class="text-link" data-go="soundlab">Open the Sound Lab</button></div></section>
+  </aside>
+ </div>
+ 
+</section>
+
+<section class="app-view" id="view-soundlab" hidden>
+ <div class="page-heading"><div><h1>Sound Lab</h1><p>Click squares to build a beat, or play the keys.</p></div></div>
+ <div class="lab-layout">
+  <section class="lab-main panel"><div class="panel-head"><h2>Beat maker</h2></div>
+   <div class="tabs"><button class="active" data-tab="sequencer">Sequencer</button><button data-tab="keys">Keyboard</button></div>
+   <div id="sequencer">
+    <div class="lab-controls">
+     <div class="field"><label>Sound shape</label><select id="waveType"><option value="sine">Soft sine</option><option value="triangle">Warm triangle</option><option value="sawtooth">Bright saw</option><option value="square">Retro square</option></select></div>
+     <div class="field"><label>Tempo <output id="bpmOut">110 BPM</output></label><input id="bpm" type="range" min="55" max="180" value="110"></div>
+     <div class="field"><label>Root note</label><select id="pitch"><option value="220">A3</option><option value="261.63">C4</option><option value="293.66">D4</option><option value="329.63">E4</option><option value="392">G4</option><option value="440">A4</option></select></div>
+    </div>
+    <div class="rack-top"><div><h3>Your beat</h3></div><div class="rack-counter"><strong id="trackCount">04</strong><small>tracks</small></div></div>
+    <div class="instrument-add"><label for="instrumentSelect">Instrument</label><select id="instrumentSelect"><option value="kick">KICK DRUM</option><option value="snare">SNARE</option><option value="hat">HI-HAT</option><option value="clap">CLAP</option><option value="bass">SUB BASS</option><option value="guitar">ELECTRIC GUITAR</option><option value="piano">PIANO</option><option value="lead">SYNTH LEAD</option></select><button class="primary" id="addTrack">＋ Add</button></div>
+    <div class="step-ruler"><span>TRACK / INSTRUMENT</span><div class="step-labels"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div><span>LEVEL</span></div>
+    <div id="trackRack" class="track-rack"></div>
+    <div class="rack-footer"><div class="rack-stats"><span id="stepCount">00 ACTIVE STEPS</span><span class="rack-live-dot"></span><span>16-STEP GRID · 4/4</span></div><div class="synth-actions"><button class="primary" id="synthPlay">▶ Play beat</button><button id="randomGroove">Random beat</button><button id="clearPattern">Clear</button><button id="sendToVisualiser" type="button">VISUALISER</button></div></div>
+   </div>
+   <div id="keys" hidden><p class="keyboard-intro">Play the pads or use your computer keyboard. <strong>1–9</strong> trigger the notes, and every hit feeds the live visualiser.</p><div class="keyboard-legend"><span>COMPUTER KEYS</span><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></div><div class="note-row" id="keysRow"></div><div class="keyboard-footnote">TOP ROW NUMBER KEYS + NUMPAD BOTH WORK</div><div class="synth-actions keyboard-actions"><button id="stopNotes">Stop notes</button><button id="keysToVisualiser" type="button">Open visualiser</button></div></div>
+  </section>
+  <aside class="lab-aside">
+   
+   <section class="panel lab-status"><div class="panel-head"><h2>Output</h2></div><p>Sound from the sequencer and keyboard feeds the main audio engine, so the visualiser reacts to every note.</p><button type="button" class="text-link" data-go="visualiser">Go to visualiser</button></section>
+  </aside>
+ </div>
+ 
+</section>
+
+<section class="app-view" id="view-appearance" hidden>
+ <div class="page-heading"><div><h1>Appearance</h1><p>Pick the colours and style of the visualiser.</p></div></div>
+ <div class="appearance-layout">
+  <section class="panel appearance-panel"><div class="panel-head"><h2>Look</h2></div>
+   <div class="appearance-grid">
+    <div class="field"><label>Visual style</label><select id="style"><option value="bars">Spectrum bars</option><option value="wave">Oscilloscope wave</option><option value="circle" hidden>Radial spectrum</option><option value="ribbon">Ink ribbon</option></select></div>
+    <div class="field"><label>Canvas ground</label><input id="bgColor" type="color" value="#111114"></div>
+    <div class="field"><label>Primary colour</label><input id="color1" type="color" value="#5bb8f5"></div>
+    <div class="field"><label>Secondary colour</label><input id="color2" type="color" value="#f3b64b"></div>
+   </div>
+   <div class="field palette-field"><label>Quick palettes</label><div class="palette-presets"><button type="button" data-preset="ember" class="preset active"><i style="--sw1:#5bb8f5;--sw2:#f3b64b"></i>Sky</button><button type="button" data-preset="blueprint" class="preset"><i style="--sw1:#4f73ff;--sw2:#a8c7ff"></i>Blueprint</button><button type="button" data-preset="acid" class="preset"><i style="--sw1:#d5f34a;--sw2:#55bfa2"></i>Acid</button><button type="button" data-preset="mono" class="preset"><i style="--sw1:#f0ede5;--sw2:#858585"></i>Mono</button></div></div>
+   <div class="appearance-grid sliders-grid">
+    <div class="field"><label>Intensity <output id="intensityOut">70%</output></label><input id="intensity" type="range" min="10" max="150" value="70"></div>
+    <div class="field"><label>Detail <output id="detailOut">64</output></label><input id="detail" type="range" min="16" max="128" value="64"></div>
+    <div class="field"><label>Motion <output id="motionOut">60%</output></label><input id="motion" type="range" min="0" max="100" value="60"></div>
+    <div class="field"><label>Glow <output id="glowOut">38%</output></label><input id="glow" type="range" min="0" max="100" value="38"></div>
+   </div>
+   <div class="appearance-toggles"><div class="toggleline"><span>Show centre label</span><input id="showLabel" type="checkbox" checked></div><div class="toggleline"><span>Mirror vertically too</span><input id="symmetry" type="checkbox"></div></div>
+   <div class="appearance-actions"><button class="primary" id="appearanceReset" type="button">Reset appearance</button><button type="button" class="text-link" data-go="visualiser">Back to visualiser</button></div>
+  </section>
+  
+ </div>
+ 
+</section>
+</main>
+<audio id="audio" crossorigin="anonymous"></audio>
+<script src="js/app.js" defer></script>
+</body></html>
